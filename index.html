@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Shashi 💖</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #fbc2eb, #a18cd1);
+  background-size: 400% 400%;
+  animation: gradientBG 10s ease infinite;
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+  text-align: center;
+  color: white;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.container {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 50px;
+  border-radius: 25px;
+  backdrop-filter: blur(12px);
+  max-width: 500px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+}
+
+h1 {
+  font-size: 35px;
+}
+
+p {
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+button {
+  padding: 12px 28px;
+  font-size: 18px;
+  margin: 15px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#yesBtn {
+  background: #ff4d6d;
+  color: white;
+}
+
+#yesBtn:hover {
+  transform: scale(1.1);
+}
+
+#noBtn {
+  background: white;
+  color: #ff4d6d;
+  position: relative;
+}
+
+.heart {
+  position: absolute;
+  color: white;
+  font-size: 22px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-1000px); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="mainBox">
+  <h1>Shashi 💖</h1>
+  <p>Will you be my Valentine? 😌💕</p>
+
+  <button id="yesBtn" onclick="showLove()">YES 😍</button>
+  <button id="noBtn" onmouseover="moveButton()">NO 😏</button>
+</div>
+
+<script>
+function moveButton() {
+  var btn = document.getElementById("noBtn");
+  btn.style.position = "absolute";
+  btn.style.top = Math.random() * window.innerHeight + "px";
+  btn.style.left = Math.random() * window.innerWidth + "px";
+}
+
+function showLove() {
+  document.getElementById("mainBox").innerHTML = `
+    <h1>Yayyyy Shashi 💍❤️</h1>
+    <p>You just made my world brighter ✨</p>
+    <p>I promise to stand by you, care for you,  
+    and choose you every single day.</p>
+    <p>You are my happiness, my comfort,  
+    and my favorite forever. 💕</p>
+    <p>I’m so lucky to call you mine. 🥹💖</p>
+  `;
+  startHearts();
+}
+
+function createHeart() {
+  var heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * window.innerWidth + "px";
+  heart.style.top = window.innerHeight + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 6000);
+}
+
+function startHearts() {
+  setInterval(createHeart, 300);
+}
+</script>
+
+</body>
+</html>
